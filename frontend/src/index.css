@@ -549,6 +549,40 @@
     opacity: 0.55;
 }
 
+/* =========================================
+   LOGIN AND REGISTER FORM STYLING
+========================================= */
+
+.app-wrapper .form-label,
+.app-wrapper label.form-label {
+    display: block !important;
+    color: #212529 !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    margin-bottom: 8px;
+}
+
+.app-wrapper .form-control,
+.app-wrapper .form-select {
+    color: #212529 !important;
+    background-color: #ffffff !important;
+    border: 1px solid #ced4da;
+    opacity: 1 !important;
+}
+
+.app-wrapper .form-control::placeholder {
+    color: #6c757d !important;
+    opacity: 1 !important;
+}
+
+.app-wrapper .form-control:focus,
+.app-wrapper .form-select:focus {
+    border-color: #8068ff;
+    box-shadow: 0 0 0 0.2rem rgba(128,104,255,0.2);
+}
+
 /* ANIMATIONS */
 
 @keyframes cardFloat {

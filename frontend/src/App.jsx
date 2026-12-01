@@ -72,13 +72,11 @@ function Home({ darkMode }) {
 
     return (
         <div className={`bank-home ${darkMode ? "home-dark" : "home-light"}`}>
-
             <div className="hero-glow glow-one"></div>
             <div className="hero-glow glow-two"></div>
 
             <section className="bank-hero">
                 <div className="hero-content">
-
                     <div className="hero-tag">
                         <span className="live-dot"></span>
                         {slide.tag}
@@ -97,7 +95,10 @@ function Home({ darkMode }) {
                         ))}
                     </h1>
 
-                    <p key={`description-${activeSlide}`} className="hero-description">
+                    <p
+                        key={`description-${activeSlide}`}
+                        className="hero-description"
+                    >
                         {slide.description}
                     </p>
 
@@ -118,8 +119,10 @@ function Home({ darkMode }) {
                 </div>
 
                 <div className="slider-section">
-
-                    <div className={`card-scene card-${slide.accent}`} key={activeSlide}>
+                    <div
+                        className={`card-scene card-${slide.accent}`}
+                        key={activeSlide}
+                    >
                         <div className="card-orbit orbit-one"></div>
                         <div className="card-orbit orbit-two"></div>
 
@@ -189,7 +192,9 @@ function Home({ darkMode }) {
                                     key={item.tag}
                                     aria-label={`Go to slide ${index + 1}`}
                                     onClick={() => setActiveSlide(index)}
-                                    className={activeSlide === index ? "active" : ""}
+                                    className={
+                                        activeSlide === index ? "active" : ""
+                                    }
                                 />
                             ))}
                         </div>
@@ -249,18 +254,22 @@ function App() {
 
     useEffect(() => {
         localStorage.setItem("bankTheme", darkMode ? "dark" : "light");
-        document.body.style.backgroundColor = darkMode ? "#101426" : "#f5f7ff";
-        document.body.style.color = darkMode ? "#ffffff" : "#212529";
+
+        document.body.style.backgroundColor = darkMode
+            ? "#101426"
+            : "#f5f7ff";
+
+        document.body.style.color = darkMode
+            ? "#ffffff"
+            : "#212529";
     }, [darkMode]);
 
     return (
         <BrowserRouter>
             <div
                 className={`app-wrapper min-vh-100 ${
-    darkMode
-        ? "app-dark bg-dark text-white"
-        : "app-light bg-light text-dark"
-}`}
+                    darkMode ? "app-dark" : "app-light"
+                }`}
             >
                 <nav className="navbar navbar-expand-lg navbar-dark bank-navbar px-4 py-3">
                     <Link className="navbar-brand fw-bold" to="/">
@@ -279,7 +288,6 @@ function App() {
 
                     <div className="collapse navbar-collapse" id="bankNavbar">
                         <div className="ms-auto d-flex align-items-center flex-wrap gap-4 mt-3 mt-lg-0">
-
                             <Link className="bank-nav-link" to="/login">
                                 Login
                             </Link>
@@ -298,21 +306,28 @@ function App() {
                             >
                                 {darkMode ? "☀️ Light Mode" : "🌙 Dark Mode"}
                             </button>
-
                         </div>
                     </div>
                 </nav>
 
                 <main>
                     <Routes>
-                        <Route path="/" element={<Home darkMode={darkMode} />} />
+                        <Route
+                            path="/"
+                            element={<Home darkMode={darkMode} />}
+                        />
+
                         <Route path="/login" element={<Login />} />
                         <Route path="/register" element={<Register />} />
                         <Route path="/dashboard" element={<Dashboard />} />
                         <Route path="/deposit" element={<Deposit />} />
                         <Route path="/withdraw" element={<Withdraw />} />
-                        <Route path="/transactions" element={<Transactions />} />
+                        <Route
+                            path="/transactions"
+                            element={<Transactions />}
+                        />
                         <Route path="/admin" element={<Admin />} />
+
                         <Route
                             path="/admin/customer/:accno"
                             element={<CustomerDetails />}
