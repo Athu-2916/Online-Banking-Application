@@ -1,0 +1,723 @@
+
+/* =========================================
+   PREMIUM ONLINE BANKING LANDING PAGE
+========================================= */
+
+.app-wrapper {
+    min-height: 100vh;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.app-dark {
+    background: #101426;
+    color: #fff;
+}
+
+.app-light {
+    background: #f5f7ff;
+    color: #172033;
+}
+
+/* NAVBAR */
+
+.bank-navbar {
+    background: rgba(12, 17, 35, 0.97) !important;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    min-height: 76px;
+    position: relative;
+    z-index: 10;
+}
+
+.brand-symbol {
+    color: #8b7cff;
+    font-size: 25px;
+    margin-right: 8px;
+}
+
+.bank-nav-link {
+    color: #e2e8f0;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.bank-nav-link:hover {
+    color: #9b8cff;
+}
+
+.theme-toggle {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: white;
+    padding: 9px 16px;
+    border-radius: 9px;
+    transition: 0.3s;
+}
+
+.theme-toggle:hover {
+    background: rgba(255,255,255,0.17);
+}
+
+/* HERO */
+
+.bank-home {
+    min-height: calc(100vh - 76px);
+    position: relative;
+    overflow: hidden;
+    padding: 40px 7% 20px;
+    isolation: isolate;
+}
+
+.home-dark {
+    background:
+        radial-gradient(ellipse at 75% 40%, #25204e 0%, transparent 42%),
+        linear-gradient(135deg, #101426, #151c37 60%, #101426);
+    color: #fff;
+}
+
+.home-light {
+    background:
+        radial-gradient(ellipse at 80% 40%, #e2dcff 0%, transparent 42%),
+        linear-gradient(135deg, #f7f8ff, #edf0ff 60%, #f9faff);
+    color: #172033;
+}
+
+.hero-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.glow-one {
+    width: 260px;
+    height: 260px;
+    background: rgba(105, 76, 255, 0.22);
+    top: 10%;
+    right: 10%;
+}
+
+.glow-two {
+    width: 220px;
+    height: 220px;
+    background: rgba(0, 178, 255, 0.13);
+    bottom: 5%;
+    left: 5%;
+}
+
+.bank-hero {
+    max-width: 1350px;
+    min-height: 570px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 30px;
+}
+
+.hero-content {
+    z-index: 2;
+    animation: contentEnter 0.8s ease both;
+}
+
+.hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 17px;
+    border: 1px solid rgba(139,124,255,0.35);
+    background: rgba(139,124,255,0.10);
+    color: #9e91ff;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 12px #4ade80;
+}
+
+.hero-heading {
+    font-size: clamp(46px, 5.5vw, 76px);
+    line-height: 1.12;
+    font-weight: 800;
+    letter-spacing: -3px;
+    margin-top: 30px;
+    animation: slideText 0.6s ease both;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, #8b7cff, #42c7ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero-description {
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 490px;
+    opacity: 0.72;
+    margin-top: 24px;
+    animation: slideText 0.8s ease both;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.hero-primary-btn,
+.hero-secondary-btn {
+    text-decoration: none;
+    padding: 15px 25px;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.hero-primary-btn {
+    color: white;
+    background: linear-gradient(110deg, #6654e8, #3988ff);
+    box-shadow: 0 10px 30px rgba(91,85,255,0.25);
+}
+
+.hero-primary-btn span {
+    margin-left: 12px;
+}
+
+.hero-primary-btn:hover {
+    color: white;
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(91,85,255,0.4);
+}
+
+.hero-secondary-btn {
+    color: inherit;
+    border: 1px solid rgba(130,130,160,0.45);
+    background: rgba(255,255,255,0.04);
+}
+
+.hero-secondary-btn:hover {
+    color: #9b8cff;
+    border-color: #8b7cff;
+    transform: translateY(-4px);
+}
+
+.hero-trust {
+    margin-top: 35px;
+    opacity: 0.65;
+    font-size: 14px;
+}
+
+.hero-trust span {
+    color: #9b8cff;
+    margin-right: 8px;
+}
+
+/* 3D CARD SCENE */
+
+.slider-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    perspective: 1200px;
+}
+
+.card-scene {
+    position: relative;
+    width: min(100%, 500px);
+    height: 390px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1200px;
+    animation: sceneEnter 0.9s ease both;
+}
+
+.floating-card {
+    width: min(82%, 365px);
+    height: 225px;
+    padding: 25px;
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    z-index: 2;
+    transform: rotateY(-17deg) rotateX(9deg) rotateZ(-5deg);
+    transform-style: preserve-3d;
+    box-shadow:
+        20px 35px 60px rgba(0,0,0,0.35),
+        inset 0 1px 1px rgba(255,255,255,0.5);
+    animation: cardFloat 5s ease-in-out infinite;
+    transition: background 0.5s ease;
+}
+
+.card-blue .floating-card {
+    background: linear-gradient(135deg, #163b8e, #386cf3 55%, #14b8dc);
+}
+
+.card-purple .floating-card {
+    background: linear-gradient(135deg, #422078, #8954e9 55%, #d04fca);
+}
+
+.card-cyan .floating-card {
+    background: linear-gradient(135deg, #07566b, #078fae 55%, #49d6d1);
+}
+
+.bank-card-top,
+.bank-card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.bank-card-logo {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: white;
+}
+
+.card-chip {
+    font-size: 28px;
+    color: #f8e9b2;
+}
+
+.card-middle {
+    margin-top: 22px;
+}
+
+.card-small-label {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.7);
+}
+
+.card-middle h2 {
+    color: white;
+    font-size: 27px;
+    font-weight: 700;
+    margin-top: 5px;
+}
+
+.bank-card-bottom {
+    margin-top: 18px;
+}
+
+.bank-card-bottom p {
+    font-size: 11px;
+    color: white;
+    letter-spacing: 1px;
+    margin-top: 5px;
+}
+
+.card-number {
+    font-size: 11px;
+    color: rgba(255,255,255,0.8);
+    letter-spacing: 2px;
+    margin-top: 4px;
+}
+
+.card-network {
+    display: flex;
+}
+
+.card-network span {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: #ffb64d;
+    opacity: 0.9;
+}
+
+.card-network span + span {
+    background: #f35b6a;
+    margin-left: -10px;
+}
+
+.card-shine {
+    position: absolute;
+    width: 80px;
+    height: 350px;
+    background: rgba(255,255,255,0.15);
+    transform: rotate(35deg);
+    top: -70px;
+    left: -130px;
+    animation: shine 5s ease-in-out infinite;
+}
+
+.card-orbit {
+    position: absolute;
+    border: 1px solid rgba(139,124,255,0.23);
+    border-radius: 50%;
+    transform: rotateX(65deg) rotateZ(-20deg);
+}
+
+.orbit-one {
+    width: 420px;
+    height: 250px;
+}
+
+.orbit-two {
+    width: 340px;
+    height: 350px;
+    transform: rotateX(70deg) rotateZ(55deg);
+    border-color: rgba(56,189,248,0.2);
+}
+
+.floating-icon {
+    position: absolute;
+    z-index: 3;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.25);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    color: white;
+}
+
+.icon-top {
+    top: 35px;
+    right: 45px;
+    width: 60px;
+    height: 60px;
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    font-size: 32px;
+    animation: iconFloat 4s ease-in-out infinite;
+}
+
+.icon-bottom {
+    bottom: 32px;
+    left: 0;
+    padding: 13px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-radius: 14px;
+    animation: iconFloat 5s ease-in-out infinite reverse;
+}
+
+.icon-bottom > span {
+    background: #22c55e;
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+}
+
+.icon-bottom strong,
+.icon-bottom small {
+    display: block;
+    font-size: 11px;
+}
+
+.icon-bottom small {
+    opacity: 0.7;
+    margin-top: 4px;
+}
+
+.icon-side {
+    right: 0;
+    bottom: 95px;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+    color: #7be4ff;
+}
+
+/* SLIDER CONTROLS */
+
+.slider-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 5px;
+}
+
+.slider-arrow {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: inherit;
+    border: 1px solid rgba(130,130,160,0.4);
+    background: rgba(255,255,255,0.06);
+    font-size: 20px;
+    transition: 0.3s;
+}
+
+.slider-arrow:hover {
+    background: #705cf5;
+    color: white;
+    transform: scale(1.1);
+}
+
+.slider-dots {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.slider-dots button {
+    border: none;
+    width: 9px;
+    height: 9px;
+    border-radius: 20px;
+    background: #81849b;
+    padding: 0;
+    transition: 0.3s;
+}
+
+.slider-dots button.active {
+    width: 30px;
+    background: linear-gradient(90deg, #8068ff, #36bfff);
+}
+
+.slide-counter {
+    font-size: 12px;
+    margin-top: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.slide-counter span {
+    opacity: 0.4;
+}
+
+/* FEATURES */
+
+.bank-features {
+    max-width: 1150px;
+    margin: 35px auto 25px;
+    padding: 22px 25px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    border: 1px solid rgba(130,130,160,0.2);
+    border-radius: 18px;
+    background: rgba(255,255,255,0.035);
+    backdrop-filter: blur(15px);
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.feature-icon {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: rgba(124,104,255,0.15);
+    color: #9e91ff;
+    font-size: 23px;
+}
+
+.feature-item h5 {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.feature-item p {
+    font-size: 12px;
+    margin: 5px 0 0;
+    opacity: 0.6;
+}
+
+.bank-footer {
+    text-align: center;
+    font-size: 12px;
+    padding: 20px 0 10px;
+    opacity: 0.55;
+}
+
+/* ANIMATIONS */
+
+@keyframes cardFloat {
+    0%, 100% {
+        transform: rotateY(-17deg) rotateX(9deg) rotateZ(-5deg) translateY(0);
+    }
+    50% {
+        transform: rotateY(-10deg) rotateX(5deg) rotateZ(-2deg) translateY(-15px);
+    }
+}
+
+@keyframes iconFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes shine {
+    0%, 30% {
+        left: -150px;
+    }
+    65%, 100% {
+        left: 450px;
+    }
+}
+
+@keyframes sceneEnter {
+    from {
+        opacity: 0;
+        transform: translateY(25px) rotateY(10deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) rotateY(0);
+    }
+}
+
+@keyframes contentEnter {
+    from {
+        opacity: 0;
+        transform: translateX(-25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideText {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 992px) {
+    .bank-home {
+        padding: 55px 5% 20px;
+    }
+
+    .bank-hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-actions,
+    .hero-trust {
+        justify-content: center;
+    }
+
+    .slider-section {
+        margin-top: 15px;
+    }
+
+    .hero-heading {
+        letter-spacing: -2px;
+    }
+}
+
+@media (max-width: 600px) {
+    .bank-home {
+        padding: 40px 18px 15px;
+    }
+
+    .hero-heading {
+        font-size: 43px;
+        letter-spacing: -2px;
+    }
+
+    .hero-description {
+        font-size: 15px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+    }
+
+    .hero-actions a {
+        width: 100%;
+        text-align: center;
+    }
+
+    .card-scene {
+        height: 330px;
+        overflow: hidden;
+    }
+
+    .floating-card {
+        width: 82%;
+        height: 205px;
+        padding: 20px;
+    }
+
+    .card-middle h2 {
+        font-size: 22px;
+    }
+
+    .icon-top {
+        right: 5px;
+        top: 25px;
+    }
+
+    .icon-bottom {
+        left: 0;
+        bottom: 20px;
+    }
+
+    .icon-side {
+        right: 0;
+        bottom: 90px;
+    }
+
+    .orbit-one {
+        width: 300px;
+    }
+
+    .bank-features {
+        grid-template-columns: 1fr;
+        padding: 22px;
+        gap: 22px;
+    }
+
+    .bank-navbar {
+        padding-left: 15px !important;
+        padding-right: 15px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bank-home *,
+    .bank-home *::before,
+    .bank-home *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
