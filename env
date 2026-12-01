@@ -1,0 +1,8 @@
+host : gateway01.ap-northeast-1.prod.aws.tidbcloud.com
+port : 4000
+username : iMBcxhKi9C6eYyC.root
+password : fyFGpFmzJN6gjspE
+
+database : sys
+
+connection string : mysql://iMBcxhKi9C6eYyC.root:<PASSWORD>@gateway01.ap-northeast-1.prod.aws.tidbcloud.com:4000/sys
