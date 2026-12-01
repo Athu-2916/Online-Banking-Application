@@ -12,7 +12,7 @@ import com.bank.service.BankService;
 
 @RestController
 @RequestMapping("/api/admin")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = {"http://localhost:5173","https://online-banking-application-six.vercel.app"})
 public class AdminController {
 
     private final BankService bankService;
