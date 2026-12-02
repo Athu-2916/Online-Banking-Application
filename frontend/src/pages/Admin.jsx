@@ -35,7 +35,7 @@ function Admin() {
             setActive(data.filter(c => c.accountStatus === "ACTIVE").length);
             setBlocked(data.filter(c => c.accountStatus === "BLOCKED").length);
             setMessage("");
-        } catch (error) {
+        } catch  {
             setMessage("Unable to load customers. Check the backend.");
         } finally {
             setLoading(false);
@@ -43,8 +43,38 @@ function Admin() {
     };
 
     useEffect(() => {
-        loadCustomers();
-    }, []);
+    let ignore = false;
+
+    const fetchCustomers = async () => {
+        try {
+            const response = await api.get("/admin/dashboard");
+
+            if (ignore) return;
+
+            const data = Array.isArray(response.data) ? response.data : [];
+
+            setCustomers(data);
+            setTotal(data.length);
+            setActive(data.filter(c => c.accountStatus === "ACTIVE").length);
+            setBlocked(data.filter(c => c.accountStatus === "BLOCKED").length);
+            setMessage("");
+        } catch {
+            if (!ignore) {
+                setMessage("Unable to load customers. Check the backend.");
+            }
+        } finally {
+            if (!ignore) {
+                setLoading(false);
+            }
+        }
+    };
+
+    fetchCustomers();
+
+    return () => {
+        ignore = true;
+    };
+}, []);
 
     const updateStatus = async (id, status) => {
         setUpdatingId(id);

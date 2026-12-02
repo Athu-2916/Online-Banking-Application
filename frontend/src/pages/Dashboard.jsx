@@ -52,8 +52,47 @@ function Dashboard() {
     };
 
     useEffect(() => {
-        loadAccount();
-    }, []);
+    let ignore = false;
+
+    const fetchAccount = async () => {
+        const savedAccount = JSON.parse(localStorage.getItem("account"));
+
+        if (!savedAccount || !savedAccount.accno) {
+            navigate("/login");
+            return;
+        }
+
+        try {
+            const response = await api.get(`/accounts/${savedAccount.id}`);
+
+            if (ignore) return;
+
+            setAccount(response.data);
+            setForm({
+                fullName: response.data.fullName || "",
+                dob: response.data.dob || "",
+                contact: response.data.contact || "",
+                age: response.data.age || "",
+                gender: response.data.gender || "",
+                accountType: response.data.accountType || ""
+            });
+        } catch (err) {
+            if (!ignore) {
+                console.error("Account loading failed:", err);
+            }
+        } finally {
+            if (!ignore) {
+                setLoading(false);
+            }
+        }
+    };
+
+    fetchAccount();
+
+    return () => {
+        ignore = true;
+    };
+}, [navigate]);
 
     const logout = () => {
         localStorage.removeItem("account");
