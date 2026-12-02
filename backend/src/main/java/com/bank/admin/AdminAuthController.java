@@ -8,13 +8,16 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.CrossOrigin;
 
 @RestController
 @RequestMapping("/api/admin")
-@CrossOrigin(origins = {
-    "http://localhost:5173",
-    "https://online-banking-application-six.vercel.app"
-})
+@CrossOrigin(
+    originPatterns = {
+        "http://localhost:5173",
+        "https://*.vercel.app"
+    }
+)
 public class AdminAuthController {
 
     private final AuthenticationManager authenticationManager;
