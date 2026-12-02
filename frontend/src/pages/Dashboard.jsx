@@ -32,7 +32,7 @@ function Dashboard() {
 
         try {
             const response = await api.get(
-                `/admin/customer/${savedAccount.accno}`
+                `/accounts/${savedAccount.id}`
             );
 
             setAccount(response.data);
