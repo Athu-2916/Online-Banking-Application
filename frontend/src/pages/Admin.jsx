@@ -1,9 +1,18 @@
 
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import api from "../services/api";
 
 function Admin() {
+    const navigate = useNavigate();
+
+    const handleLogout = () => {
+       sessionStorage.removeItem("adminAuth");
+       sessionStorage.removeItem("adminEmail");
+       sessionStorage.removeItem("adminRole");
+
+       navigate("/admin-login");
+    };
     const [customers, setCustomers] = useState([]);
     const [total, setTotal] = useState(0);
     const [active, setActive] = useState(0);
@@ -122,6 +131,13 @@ function Admin() {
                             className="text-white text-decoration-none d-block p-3">
                             Customer Login
                         </Link>
+
+                        <button
+                            className="btn btn-outline-light w-100 mt-3"
+                            onClick={handleLogout}
+                        >
+                            Logout
+                        </button>
 
                         <div className="mt-5 pt-4">
                             <small className="text-white-50">

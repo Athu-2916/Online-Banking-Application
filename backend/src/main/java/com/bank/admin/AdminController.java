@@ -21,18 +21,23 @@ public class AdminController {
         this.bankService = bankService;
     }
 
+    
     private AccountResponse convertToDTO(Account account) {
         return new AccountResponse(
-                account.getId(),
-                account.getAccno(),
-                account.getFullName(),
-                account.getEmail(),
-                account.getContact(),
-                account.getAccountType(),
-                account.getBalance(),
-                account.getAccountStatus()
+            account.getId(),
+            account.getAccno(),
+            account.getFullName(),
+            account.getDob(),
+            account.getEmail(),
+            account.getContact(),
+            account.getAge(),
+            account.getGender(),
+            account.getAccountType(),
+            account.getBalance(),
+            account.getAccountStatus()
         );
     }
+
 
     // Get all customers
     @GetMapping("/dashboard")

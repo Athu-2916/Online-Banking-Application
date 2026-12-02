@@ -8,4 +8,22 @@ const api = axios.create({
     }
 });
 
+// Automatically authenticate protected admin API requests
+api.interceptors.request.use(
+    (config) => {
+        const adminAuth = sessionStorage.getItem("adminAuth");
+
+        if (
+            adminAuth &&
+            config.url?.startsWith("/admin/") &&
+            config.url !== "/admin/login"
+        ) {
+            config.headers.Authorization = `Basic ${adminAuth}`;
+        }
+
+        return config;
+    },
+    (error) => Promise.reject(error)
+);
+
 export default api;

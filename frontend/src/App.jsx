@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Link, Navigate } from "react-router-dom";
 
 import Register from "./pages/Register";
 import Login from "./pages/Login";
@@ -9,6 +9,7 @@ import Deposit from "./pages/Deposit";
 import Withdraw from "./pages/Withdraw";
 import Transactions from "./pages/Transactions";
 import Admin from "./pages/Admin";
+import AdminLogin from "./pages/AdminLogin";
 import CustomerDetails from "./pages/CustomerDetails";
 
 const slides = [
@@ -247,6 +248,16 @@ function Home({ darkMode }) {
     );
 }
 
+function AdminProtectedRoute({ children }) {
+    const isAdminLoggedIn = sessionStorage.getItem("adminAuth");
+
+    if (!isAdminLoggedIn) {
+        return <Navigate to="/admin-login" replace />;
+    }
+
+    return children;
+}
+
 function App() {
     const [darkMode, setDarkMode] = useState(() => {
         return localStorage.getItem("bankTheme") === "dark";
@@ -296,8 +307,8 @@ function App() {
                                 Register
                             </Link>
 
-                            <Link className="bank-nav-link" to="/admin">
-                                Admin
+                            <Link className="bank-nav-link" to="/admin-login">
+                                Admin Login
                             </Link>
 
                             <button
@@ -326,11 +337,23 @@ function App() {
                             path="/transactions"
                             element={<Transactions />}
                         />
-                        <Route path="/admin" element={<Admin />} />
+                        <Route
+                            path="/admin"
+                            element={
+                               <AdminProtectedRoute>
+                                   <Admin />
+                               </AdminProtectedRoute>
+                            }
+                        />
+                        <Route path="/admin-login" element={<AdminLogin />} />
 
                         <Route
-                            path="/admin/customer/:accno"
-                            element={<CustomerDetails />}
+                           path="/admin/customer/:accno"
+                           element={
+                               <AdminProtectedRoute>
+                                  <CustomerDetails />
+                               </AdminProtectedRoute>
+                           }
                         />
                     </Routes>
                 </main>
